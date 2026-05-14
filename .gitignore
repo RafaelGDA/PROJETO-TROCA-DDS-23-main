@@ -1,0 +1,5 @@
+# Ingnora a pasta de modulospara não pesar o repositorio
+server/node_modules
+
+# Ignora as variaveis de ambiente
+server/.env
