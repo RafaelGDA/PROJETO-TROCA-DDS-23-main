@@ -1,1 +1,2 @@
 # TROCA-APP-PRINCIPAL
+.
