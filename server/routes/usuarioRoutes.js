@@ -29,14 +29,13 @@ router.post('/cadastrar', upload.single('foto'), usuarioController.cadastrar)
 router.use(verificarAutenticacao)
 router.use(somenteAdmin)
 
+// CRUD
+// READ - LISTAR USUARIOS
 // Obtém a lista de usuários
-router.get("/", (req, res) => {
-  res.status(200).render('usuarios/listar')
-});
+router.get("/", usuarioController.listar);
 
+// CREATE - CRIAR USUARIO
 //Retornar a página de cadastro
-router.get("/cadastro", (req, res) => {
-  res.status(200).render('usuarios/cadastrar')
-});
+router.get("/cadastro", usuarioController.renderizarCadastro);
 
 module.exports = router

@@ -76,7 +76,7 @@ module.exports = {
         // Chama o model passando as informações já corrigidas
         await usuarioModel.criarUsuario(nome, email, senhaHash, telefone, fotoDaPessoa, perfil)
 
-        // Variavel pra guardar onde tem de redirecionar o usario
+        // Variavel pra guardar onde tem de redirecionar o usuario
         let redirecionadoPara = '/login'
         // Verificar se já tem alguem logado, analisando se há algum token salvo
         if(req.cookies && req.cookies.token){
@@ -98,6 +98,19 @@ module.exports = {
         catch(erro){
             console.error(erro)
             res.status(500).render('erro', {mensagem: "Erro ao cadastrar usuario"})
+        }
+    },
+    // READ - LISTAR USUARIOS
+    listar: async(req, res) => {
+        try{
+            // Se deu certo, mostrar a pagina de usuario
+            const usuarios = await usuarioModel.listarUsuarios()
+            // Renderiza a tela de usuarios, passando o objeto com lista completa
+            res.render('usuarios/listar', { usuarios})
+        }
+        catch(erro){
+            // se deu erro, mostra a tela de erro padrão pra pessoa
+            res.status(500).render('erro', {mensagem: "Erro ao listar usuarios"})
         }
     }
 }

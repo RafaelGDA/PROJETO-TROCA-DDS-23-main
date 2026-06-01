@@ -2,8 +2,53 @@
 <%- include('../partials/header') %>
 
 <!-- MAIN : com o conteudo da pagina -->
-<main>
-    <h1> Estou na pagina usuarios / listar</h1>
+<main class="container">
+    <h2>Listar usuarios</h2>
+
+    <!-- Botão para cadastro de novos produtos -->
+    <a href="usuarios/cadastro" class="btn btn-primary">
+        <i class="fa-solid fa-users-plus"></i> Novo usuario
+     </a>
+
+     <!-- Tabela com lista de usuarios -->
+    <table class="tabela-dados">
+        <!-- cabeçario -->
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nome</th>
+                <th>Email</th>
+                <th>Perfil</th>
+                <th style="text-align: center;">Ações</th>
+            </tr>
+        </thead>
+        <!-- corpo da lista -->
+        <tbody>
+            <!-- Loop para interagir com a lista de usuarios -->
+            <% usuarios.forEach( function (user) { %>
+                <tr>
+                    <td> <%= user.id %> </td>
+                    <td> <%= user.nome %> </td>
+                    <td> <%= user.email %> </td>
+                    <td> <%= user.perfil.toUpperCase() %> </td>
+                    <!-- Opções de edição e exclusão daqueles usuarios -->
+                    <td style="text-align: center; white-space: nowrap;">
+                        <!-- Botão de editar -->
+                         <a href="/usuarios/editar/<%= user.id %>" class="btn btn-secondary">
+                            <i class="fa-solid fa-pam"></i> Editar
+                         </a>
+
+                         <!-- botão de excluir -->
+                        <form action="/usuarios/deletar/<%= user.id %>" method="post" style="display: inline;" onsubmit="return confirm('Deseja realmente fazer a exclusão?')">
+                            <button type="submit" class="btn btn-danger">
+                                <i class="fa-solid fa-trash"></i> Excluir
+                            </button>
+                        </form>
+                    </td>                     
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
 </main>
 
 <!-- importar o footer -->

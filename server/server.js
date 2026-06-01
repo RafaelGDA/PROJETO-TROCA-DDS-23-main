@@ -49,6 +49,11 @@ const usuariosRoutes = require("./routes/usuarioRoutes.js");
 // Requisições comecando com /usuarios é gerenciada pelo sub-arquivo de rotas
 app.use("/usuarios", usuariosRoutes);
 
+// Importar rotas de produto
+const produtoRoutes = require("./routes/produtoRoutes.js")
+// Requisições começando com /produtos é gerenciado pelo sub-arquivo de rotas
+app.use("/produtos", produtoRoutes);
+
 // //Função para subir o servidor
 // app.listen(port, () => {
 //   console.log(`Servidor ativo na porta: ${port}`);
