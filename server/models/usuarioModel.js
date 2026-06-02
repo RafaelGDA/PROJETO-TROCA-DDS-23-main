@@ -32,5 +32,15 @@ module.exports = {
         const [linhas] = await db.execute(query)    
         // Retorna pro controller o resultado, nesse caso a lista com todos os usuarios
         return linhas
+    },
+
+    // DELETE
+    deletarUsuario : async(id) => {
+        // Query pra fazer a consulta no banco
+        const query = 'DELETE FROM usuarios WHERE id = ?'
+        // Guarda o resultado da consulta na variável
+        const [resultado] = await db.execute(query, [id])
+        // Retorna pro controller o resultado, nesse caso as listas afetadas pela query
+        return resultado.affectedRows
     }
 }

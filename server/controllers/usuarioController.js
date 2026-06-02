@@ -106,11 +106,29 @@ module.exports = {
             // Se deu certo, mostrar a pagina de usuario
             const usuarios = await usuarioModel.listarUsuarios()
             // Renderiza a tela de usuarios, passando o objeto com lista completa
-            res.render('usuarios/listar', { usuarios})
+            res.render('usuarios/listar2', { usuarios})
         }
         catch(erro){
             // se deu erro, mostra a tela de erro padrão pra pessoa
             res.status(500).render('erro', {mensagem: "Erro ao listar usuarios"})
+        }
+    },
+
+    // DELETE - DELETAR UM USUÁRIO COM BASE NO ID
+    deletar : async(req, res) => {
+        try{
+            //  Pega o id do usuário, vindo d url da requisição
+            const idVindoDaUrl = req.params.id
+
+            //  Chama a função model, passando id coletado
+            await usuarioModel.deletarUsuario(idVindoDaUrl)
+
+            // Redirecionar o usuário
+            res.redirect("/usuarios")
+        }
+        catch(erro){
+            // se deu erro, mostra a tela de erro padrão pra pessoa
+            res.status(500).render('erro', {mensagem: "Erro ao deletar usuário"})
         }
     }
 }
